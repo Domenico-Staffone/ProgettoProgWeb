@@ -1,0 +1,20 @@
+# .gitignore principale: file che Git non deve salvare in nessuna cartella del repository.
+# Le regole specifiche dell'applicazione (node_modules, .next, database) sono in reafy/.gitignore.
+
+# File creati automaticamente da Windows e macOS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Impostazioni personali degli editor (ognuno ha le sue)
+.vscode/
+.idea/
+
+# File temporanei che Word ed Excel creano mentre un documento è aperto (es. ~$Documentazione.docx)
+~$*
+
+# Configurazione locale di Claude Code
+.claude/
+
+# Log degli errori di npm
+npm-debug.log*

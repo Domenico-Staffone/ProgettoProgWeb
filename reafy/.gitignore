@@ -1,0 +1,15 @@
+# File e cartelle dell'applicazione che Git NON deve salvare nel repository.
+# Le regole generali (file di sistema, editor, Word) sono nel .gitignore principale, nella cartella sopra.
+
+# Librerie installate da npm: si ricreano con "npm install"
+node_modules/
+
+# Cartella generata da Next.js quando si avvia (npm run dev) o si compila (npm run build) l'app
+.next/
+
+# Database SQLite (reafy.db, i suoi file di appoggio -wal e -shm) e i backup:
+# il database si ricrea da solo partendo da db/schema.sql
+data/
+
+# Variabili d'ambiente locali (possono contenere segreti)
+.env*.local

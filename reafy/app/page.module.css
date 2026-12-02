@@ -1,0 +1,39 @@
+/* Stili della home page provvisoria (app/page.js).
+   È un CSS Module: Next.js rinomina le classi (es. .titolo diventa page_titolo__a1b2c),
+   così non entrano in conflitto con classi dallo stesso nome in altri componenti. */
+
+/* Contenuto centrato con una larghezza massima, staccato dai bordi */
+.contenitore {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+/* Nome dell'app, grande e nel colore di accento */
+.titolo {
+  margin: 0;
+  font-size: 3rem;
+  color: var(--accento);
+}
+
+.sottotitolo {
+  margin: 0 0 32px;
+  color: var(--testo-secondario);
+}
+
+/* Riquadro con lo stato del database */
+.riquadro {
+  padding: 16px 24px;
+  background: var(--superficie);
+  border-radius: var(--raggio);
+}
+
+.riquadro h2 {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+}
+
+.riquadro p {
+  margin: 0;
+  color: var(--testo-secondario);
+}
