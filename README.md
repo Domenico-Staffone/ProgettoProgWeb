@@ -30,10 +30,11 @@ Serve Node.js 26 o successivo.
 ```
 cd reafy
 npm install
+npm run db:seed
 npm run dev
 ```
 
-Poi aprire http://localhost:3000. Il database si crea da solo al primo avvio.
+Poi aprire http://localhost:3000. `npm run db:seed` crea il database e lo riempie con i dati di prova (account di prova in [reafy/README.md](reafy/README.md#dati-di-prova)).
 
 ## Stato del lavoro
 
@@ -43,6 +44,9 @@ Lo sviluppo procede a tappe, seguendo i punti del documento "Reafy – decisioni
 |---|---|---|
 | 1. Perimetro | progetto Next.js + React in JavaScript, CSS Modules, cartella `storage/` | fatto |
 | 2. Scelte legate a SQLite | schema delle 12 tabelle, connessione (WAL, chiavi esterne), backup, test | fatto |
+| 3. Dati di prova | `npm run db:seed` (popolamento della Tabella 13), hash delle password | fatto |
+| 4. Layout generale | griglia CSS con aree nominate e tag semantici, componenti di base | fatto |
+| 5. Pagine pubbliche | home, genere, artista, album, playlist, brano, pagina 404 | fatto |
 | … | tappe successive | da fare |
 
 ## Lavorare con Git

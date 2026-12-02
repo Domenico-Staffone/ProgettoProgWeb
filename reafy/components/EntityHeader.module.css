@@ -1,0 +1,85 @@
+/* Hero: griglia con la copertina a sinistra e i testi a destra, allineati in basso.
+
+     ┌───────────┬──────────────┐
+     │           │ titoli       │
+     │ copertina │ descrizione  │
+     │           │ dettagli     │
+     └───────────┴──────────────┘                                        */
+.hero {
+  display: grid;
+  grid-template-areas:
+    'copertina titoli'
+    'copertina descrizione'
+    'copertina dettagli';
+  grid-template-columns: clamp(128px, 22vw, 232px) 1fr; /* copertina tra 128 e 232px, in base alla finestra */
+  grid-template-rows: 1fr auto auto;  /* la prima riga prende lo spazio libero e spinge i testi in basso */
+  align-items: end;
+  gap: 8px 24px;
+  margin: -24px -24px 0;              /* arriva fino ai bordi del contenuto, annullando il suo padding */
+  padding: 64px 24px 24px;
+  border-radius: var(--raggio) var(--raggio) 0 0;
+  /* sfumatura dal colore della copertina verso il colore della pagina */
+  background: linear-gradient(to bottom, var(--colore-hero), var(--superficie));
+}
+
+.copertina {
+  grid-area: copertina;
+}
+
+.titoli {
+  grid-area: titoli;
+  margin: 0;
+}
+
+.tipo {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Titolo grande: clamp() lo fa crescere con la finestra, tra 2rem e 4.5rem */
+.titolo {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.1;
+  overflow-wrap: anywhere; /* va a capo anche nelle parole molto lunghe */
+}
+
+.descrizione {
+  grid-area: descrizione;
+  margin: 0;
+  color: var(--testo-secondario);
+}
+
+.dettagli {
+  grid-area: dettagli;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+/* I link nei dettagli (artista, album, genere) in grassetto */
+.dettagli a {
+  font-weight: 700;
+}
+
+/* Schermi stretti: la copertina va sopra, i testi sotto */
+@media (max-width: 768px) {
+  .hero {
+    grid-template-areas:
+      'copertina'
+      'titoli'
+      'descrizione'
+      'dettagli';
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    justify-items: start;
+    margin: -16px -16px 0;
+    padding: 32px 16px 16px;
+  }
+
+  .copertina {
+    width: 50%;
+    justify-self: center;
+  }
+}

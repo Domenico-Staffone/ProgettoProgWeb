@@ -1,0 +1,20 @@
+/* Riquadro quadrato con l'iniziale al centro */
+.copertina {
+  display: grid;
+  place-items: center;        /* centra l'iniziale in orizzontale e in verticale */
+  width: 100%;                /* larga quanto il suo contenitore... */
+  aspect-ratio: 1 / 1;        /* ...e sempre quadrata */
+  border-radius: 6px;
+  /* leggera sfumatura scura verso il basso, sopra il colore di sfondo */
+  background-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / 0.35));
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
+  color: rgb(255 255 255 / 0.85);
+  font-size: 3rem;
+  font-weight: 800;
+  user-select: none;          /* l'iniziale non si seleziona trascinando il mouse */
+}
+
+/* Versione tonda, per gli artisti */
+.rotonda {
+  border-radius: 50%;
+}

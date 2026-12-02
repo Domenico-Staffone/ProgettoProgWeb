@@ -32,10 +32,36 @@ Serve Node.js 26 o successivo.
 
 ```
 npm install
+npm run db:seed
 npm run dev
 ```
 
-Poi aprire http://localhost:3000. Al primo avvio il database `data/reafy.db` viene creato in automatico, con tutte le tabelle.
+Poi aprire http://localhost:3000. `npm run db:seed` crea il database `data/reafy.db` e lo riempie con i dati di prova; senza quel comando l'app parte comunque, con il database vuoto.
+
+## Dati di prova
+
+`npm run db:seed` cancella tutti i dati e ricrea un catalogo inventato, sempre uguale a ogni esecuzione, con le quantità del popolamento iniziale della stima dimensionale (Tabella 13 della documentazione):
+
+| Tabella | Righe | Tabella | Righe |
+|---|---|---|---|
+| utente | 100 | playlist | 150 |
+| artista | 40 | playlist_brano | circa 3.000 |
+| genere | 12 | brano_piaciuto | 2.000 |
+| album | 80 | segue_artista | 400 |
+| brano | circa 600 | segue_playlist | 300 |
+| ascolto | 5.000 | sessione | 0 (si riempie con i login) |
+
+Per provare la cancellazione logica, un utente, un artista e un album ogni 20 sono disattivati; alcune playlist sono private o eliminate.
+
+Account di prova (la password, uguale per tutti gli utenti, è nella costante `PASSWORD_DEMO` di `scripts/seed-db.js`):
+
+| Email | Ruolo |
+|---|---|
+| `admin@reafy.test` | amministratore |
+| `ascoltatore@reafy.test` | ascoltatore |
+| `artista@reafy.test` | artista (gestisce il profilo dell'artista con id 1) |
+
+I file MP3 e le immagini non sono inclusi: nel database c'è il percorso in cui andranno messi (es. `audio/brano-1.mp3` dentro `storage/`), mentre al posto delle copertine l'interfaccia mostra un riquadro colorato con l'iniziale.
 
 ## Comandi
 
@@ -45,25 +71,46 @@ Poi aprire http://localhost:3000. Al primo avvio il database `data/reafy.db` vie
 | `npm run build` | prepara la versione di produzione |
 | `npm start` | avvia la versione di produzione (dopo `npm run build`) |
 | `npm test` | esegue i test su un database temporaneo |
+| `npm run db:seed` | ricrea il database da zero e lo riempie con i dati di prova |
 | `npm run db:backup` | salva una copia del database in `data/backup/` |
 
 ## Struttura delle cartelle
 
 ```
 reafy/
-├── app/                 pagine dell'applicazione (ogni cartella è un indirizzo del sito)
-│   ├── layout.js        guscio HTML comune a tutte le pagine
-│   ├── globals.css      stili globali e colori (variabili CSS)
-│   ├── page.js          home page (per ora provvisoria: mostra lo stato del database)
-│   └── page.module.css  stili della home
+├── app/                    pagine dell'applicazione (ogni cartella è un indirizzo del sito)
+│   ├── layout.js           guscio comune: griglia con barra superiore, laterale, contenuto e player
+│   ├── globals.css         stili globali e colori (variabili CSS)
+│   ├── page.js             home: scaffali di playlist, album, artisti e generi
+│   ├── not-found.js        pagina 404
+│   ├── genre/[id]/         pagina di un genere (VE dei suoi album)
+│   ├── artist/[id]/        pagina di un artista (VD)
+│   ├── album/[id]/         pagina di un album (VMD)
+│   ├── playlist/[id]/      pagina di una playlist (VMD)
+│   └── track/[id]/         pagina di un brano (VD)
+├── components/             componenti riutilizzabili, ognuno con il suo .module.css
+│   ├── TopBar.js           barra superiore (<header>)
+│   ├── Sidebar.js          navigazione con i generi (<nav>)
+│   ├── PlayerBar.js        player, per ora segnaposto (<aside>)
+│   ├── EntityHeader.js     "hero" delle pagine di dettaglio
+│   ├── TrackList.js        elenco dei brani (<table>)
+│   ├── Scaffale.js         sezione con una griglia di card
+│   ├── Card.js             card di album, playlist, artista o genere (<article>)
+│   └── Copertina.js        copertina segnaposto colorata
 ├── db/
-│   └── schema.sql       le 12 tabelle del database, con vincoli e indici
+│   └── schema.sql          le 12 tabelle del database, con vincoli e indici
 ├── lib/
-│   └── db.js            apre il database e lo condivide con il resto dell'app
+│   ├── db.js               apre il database e lo condivide con il resto dell'app
+│   ├── catalogo.js         query SQL delle pagine pubbliche
+│   ├── card.js             trasforma le righe del database in dati per le card
+│   ├── formato.js          durate, numeri e date in italiano
+│   └── password.js         hash e verifica delle password (crypto di Node)
 ├── scripts/
-│   └── backup-db.js     backup del database (npm run db:backup)
+│   ├── seed-db.js          dati di prova (npm run db:seed)
+│   └── backup-db.js        backup del database (npm run db:backup)
 ├── tests/
-│   └── db.test.js       test dello schema (npm test)
+│   ├── db.test.js          test dello schema
+│   └── password.test.js    test delle password
 ├── storage/             file audio e immagini caricati (vedi storage/README.md)
 └── data/                il file del database e i backup (creata da sola, esclusa da Git)
 ```
@@ -91,4 +138,4 @@ Il formato JSON non ammette commenti, quindi questi due file sono spiegati qui.
 - **Indici** sulle chiavi esterne usate dalle viste elenco e su `ascolto(utente_id, data_ora)` per la cronologia. La ricerca userà `LIKE`: con qualche migliaio di righe bastano pochi millisecondi (se servirà, SQLite offre anche la ricerca full-text FTS5).
 - **Backup** con `VACUUM INTO`, anche ad app avviata (`npm run db:backup`).
 - **Test** su un file SQLite temporaneo, ricreato a ogni esecuzione.
-- **Modificare lo schema**: `CREATE TABLE IF NOT EXISTS` non cambia le tabelle già esistenti. Dopo aver modificato `db/schema.sql`, fermare l'app, cancellare la cartella `data/` (prima fare un backup se contiene dati utili) e riavviare: il database viene ricreato da zero.
+- **Modificare lo schema**: `CREATE TABLE IF NOT EXISTS` non cambia le tabelle già esistenti. Dopo aver modificato `db/schema.sql` basta lanciare `npm run db:seed`, che cancella le tabelle e le ricrea con i dati di prova (prima fare un backup se il database contiene dati utili).

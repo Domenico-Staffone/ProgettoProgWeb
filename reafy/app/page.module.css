@@ -1,39 +1,33 @@
-/* Stili della home page provvisoria (app/page.js).
-   È un CSS Module: Next.js rinomina le classi (es. .titolo diventa page_titolo__a1b2c),
+/* Stili della home page (app/page.js).
+   È un CSS Module: Next.js rinomina le classi (es. .hero diventa page_hero__a1b2c),
    così non entrano in conflitto con classi dallo stesso nome in altri componenti. */
 
-/* Contenuto centrato con una larghezza massima, staccato dai bordi */
-.contenitore {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 48px 24px;
+/* Hero: arriva fino ai bordi del contenuto e ha uno sfondo sfumato nel colore di accento */
+.hero {
+  margin: -24px -24px 0;  /* annulla il padding del <main>, così la sfumatura tocca i bordi */
+  padding: 48px 24px 24px;
+  border-radius: var(--raggio) var(--raggio) 0 0;
+  background: linear-gradient(to bottom, rgb(34 197 94 / 0.35), var(--superficie));
 }
 
-/* Nome dell'app, grande e nel colore di accento */
+/* Titolo grande: clamp() lo fa crescere con la finestra, tra 2rem e 4rem */
 .titolo {
   margin: 0;
-  font-size: 3rem;
-  color: var(--accento);
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 900;
+  line-height: 1.1;
 }
 
 .sottotitolo {
-  margin: 0 0 32px;
+  max-width: 60ch; /* righe non più lunghe di circa 60 caratteri: si leggono meglio */
+  margin: 12px 0 0;
   color: var(--testo-secondario);
 }
 
-/* Riquadro con lo stato del database */
-.riquadro {
-  padding: 16px 24px;
-  background: var(--superficie);
-  border-radius: var(--raggio);
-}
-
-.riquadro h2 {
-  margin: 0 0 4px;
-  font-size: 1.1rem;
-}
-
-.riquadro p {
-  margin: 0;
-  color: var(--testo-secondario);
+/* Schermi stretti: il <main> ha un padding più piccolo, quindi anche il margine cambia */
+@media (max-width: 768px) {
+  .hero {
+    margin: -16px -16px 0;
+    padding: 32px 16px 16px;
+  }
 }

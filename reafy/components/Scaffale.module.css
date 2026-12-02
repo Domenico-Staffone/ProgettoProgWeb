@@ -1,0 +1,14 @@
+/* Griglia di card: il browser mette in ogni riga quante colonne ci stanno,
+   ognuna larga almeno 160px (auto-fill + minmax), senza bisogno di media query */
+.griglia {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vuoto {
+  color: var(--testo-secondario);
+}

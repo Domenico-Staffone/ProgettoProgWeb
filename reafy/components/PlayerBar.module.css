@@ -1,0 +1,15 @@
+/* Barra del player: alta 72px, contenuto centrato */
+.player {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 72px;
+  padding: 8px 16px;
+  border-radius: var(--raggio);
+  background: var(--superficie);
+}
+
+.messaggio {
+  margin: 0;
+  color: var(--testo-secondario);
+}

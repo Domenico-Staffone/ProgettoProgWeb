@@ -1,0 +1,78 @@
+/* Struttura di tutte le pagine: una griglia CSS con quattro aree nominate,
+   come il web player di Spotify.
+
+     ┌─────────────── testa ───────────────┐
+     │ laterale │        principale         │
+     └────────────── player ───────────────┘          */
+.app {
+  display: grid;
+  grid-template-areas:
+    'testa    testa'
+    'laterale principale'
+    'player   player';
+  grid-template-columns: 260px 1fr;  /* barra laterale larga 260px, il resto al contenuto */
+  grid-template-rows: auto 1fr auto; /* testa e player alti quanto serve, il centro prende lo spazio rimasto */
+  gap: 8px;
+  height: 100dvh;                    /* tutta l'altezza della finestra (dvh considera anche le barre dei browser mobili) */
+  padding: 8px;
+}
+
+/* Ogni elemento semantico va nella sua area: grazie ai tag giusti
+   (header, nav, main, aside) non servono classi in più.
+   ">" indica i figli diretti del body: l'<header> dentro una pagina non è coinvolto */
+.app > header {
+  grid-area: testa;
+}
+
+.app > nav {
+  grid-area: laterale;
+}
+
+.app > main {
+  grid-area: principale;
+  padding: 24px;
+}
+
+.app > aside {
+  grid-area: player;
+}
+
+/* Barra laterale e contenuto scorrono ciascuno per conto proprio,
+   mentre barra superiore e player restano fermi */
+.app > nav,
+.app > main {
+  overflow-y: auto;
+  border-radius: var(--raggio);
+  background: var(--superficie);
+}
+
+/* Spazio tra un blocco e il successivo dentro il contenuto (intestazione, sezioni, tabelle):
+   "* + *" seleziona ogni elemento preceduto da un altro, cioè tutti tranne il primo */
+.app > main > * + * {
+  margin-top: 40px;
+}
+
+/* Schermi stretti (telefoni): una colonna sola, la barra laterale va sotto il contenuto
+   e la pagina scorre tutta insieme, con il player sempre attaccato in basso */
+@media (max-width: 768px) {
+  .app {
+    grid-template-areas:
+      'testa'
+      'principale'
+      'laterale'
+      'player';
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .app > main {
+    padding: 16px;
+  }
+
+  .app > aside {
+    position: sticky; /* resta visibile in fondo allo schermo durante lo scorrimento */
+    bottom: 8px;
+  }
+}

@@ -1,0 +1,43 @@
+/* La card si illumina al passaggio del mouse */
+.card {
+  height: 100%;
+  padding: 12px;
+  border-radius: var(--raggio);
+  transition: background-color 0.2s;
+}
+
+.card:hover {
+  background: var(--superficie-chiara);
+}
+
+/* Copertina sopra, titolo sotto */
+.link {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.link:hover {
+  text-decoration: none;
+}
+
+/* Titolo su una sola riga: se è troppo lungo finisce con "..." */
+.titolo {
+  margin: 0;
+  overflow: hidden;
+  font-size: 1rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Sottotitolo al massimo su due righe */
+.sottotitolo {
+  display: -webkit-box;
+  margin: 4px 0 0;
+  overflow: hidden;
+  color: var(--testo-secondario);
+  font-size: 0.875rem;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}

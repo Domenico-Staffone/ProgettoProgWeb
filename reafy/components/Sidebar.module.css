@@ -1,0 +1,43 @@
+/* Spazio interno della barra laterale (sfondo e scorrimento sono in layout.module.css) */
+.barra {
+  padding: 16px 8px;
+}
+
+/* Titolo "Generi", piccolo e in grigio */
+.titolo {
+  margin: 24px 12px 8px;
+  font-size: 0.875rem;
+  color: var(--testo-secondario);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Elenco senza pallini e senza rientro */
+.elenco {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Ogni voce occupa tutta la riga: è più facile da cliccare */
+.voce {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.voce:hover {
+  background: var(--superficie-chiara);
+  text-decoration: none;
+}
+
+/* Pallino colorato del genere */
+.pallino {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0; /* non si rimpicciolisce se il nome è lungo */
+}

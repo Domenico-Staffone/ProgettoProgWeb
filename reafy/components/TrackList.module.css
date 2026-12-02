@@ -1,0 +1,93 @@
+/* Tabella a tutta larghezza; border-collapse unisce i bordi delle celle vicine */
+.tabella {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+/* Intestazioni piccole e grigie, con una linea sotto */
+.tabella th {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--superficie-chiara);
+  color: var(--testo-secondario);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  text-align: left;
+}
+
+.tabella td {
+  padding: 8px 12px;
+  color: var(--testo-secondario);
+}
+
+/* Riga evidenziata al passaggio del mouse */
+.tabella tbody tr:hover {
+  background: var(--superficie-chiara);
+}
+
+/* Angoli arrotondati per la riga evidenziata */
+.tabella tbody td:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.tabella tbody td:last-child {
+  border-radius: 0 4px 4px 0;
+}
+
+/* Colonna stretta del numero */
+.numero {
+  width: 48px;
+  text-align: right;
+}
+
+.tabella th.numero {
+  text-align: right;
+}
+
+/* Titolo del brano in bianco, artista sotto in grigio */
+.titolo {
+  display: block;
+  color: var(--testo);
+}
+
+.artista {
+  display: block;
+  font-size: 0.875rem;
+}
+
+/* Etichetta "E" dei brani espliciti */
+.esplicito {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 4px;
+  border-radius: 2px;
+  background: var(--testo-secondario);
+  color: var(--sfondo);
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 16px;
+  text-decoration: none; /* <abbr> di default è sottolineato a puntini */
+  vertical-align: 1px;
+}
+
+/* Durata allineata a destra; tabular-nums: tutte le cifre larghe uguali, così i numeri si allineano */
+.durata {
+  width: 80px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.tabella th.durata {
+  text-align: right;
+}
+
+.vuoto {
+  color: var(--testo-secondario);
+}
+
+/* Schermi stretti: niente colonna album, per lasciare spazio al titolo */
+@media (max-width: 768px) {
+  .album {
+    display: none;
+  }
+}

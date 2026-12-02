@@ -6,7 +6,8 @@
    Si usano così: color: var(--testo); */
 :root {
   --sfondo: #121212;            /* sfondo della pagina (tema scuro, come Spotify) */
-  --superficie: #1e1e1e;        /* sfondo di riquadri e card */
+  --superficie: #1e1e1e;        /* sfondo delle aree (barra laterale, contenuto, player) */
+  --superficie-chiara: #2a2a2a; /* sfondo degli elementi al passaggio del mouse */
   --testo: #ffffff;             /* testo principale */
   --testo-secondario: #b3b3b3;  /* testo meno importante (didascalie, dettagli) */
   --accento: #22c55e;           /* colore dei pulsanti e degli elementi attivi */
@@ -35,7 +36,35 @@ body {
   line-height: 1.5;
 }
 
-/* I link prendono il colore del testo che li contiene */
+/* Titoli delle sezioni (es. "Nuove uscite", "Popolari") */
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.5rem;
+}
+
+/* I link prendono il colore del testo che li contiene e si sottolineano al passaggio del mouse */
 a {
   color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Contorno ben visibile sull'elemento selezionato con la tastiera (tasto Tab):
+   :focus-visible lo mostra solo con la tastiera, non quando si clicca col mouse */
+:focus-visible {
+  outline: 2px solid var(--accento);
+  outline-offset: 2px;
+}
+
+/* Testo nascosto a video ma letto dai lettori di schermo (es. la didascalia delle tabelle) */
+.solo-lettori-schermo {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

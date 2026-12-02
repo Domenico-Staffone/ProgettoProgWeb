@@ -10,6 +10,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "db:seed": "node scripts/seed-db.js",
     "db:backup": "node scripts/backup-db.js",
     "test": "node --test \"tests/*.test.js\""
   },
